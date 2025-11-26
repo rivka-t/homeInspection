@@ -1,44 +1,48 @@
-public enum Status { NEW, IN_PROGRESS, DONE }
+import java.util.ArrayList;
+import java.util.List;
 
 public class Task {
     private int Id;
     private String Title;
-    private String description;
+    private String Description;
     private Status status;
-    private List<Task> tasks = new ArrayList <> ();
+    private List<Task> tasks = new ArrayList<>();
     private int nextId = 1;
 
     public Task(int id, String title, String description, Status status) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
+        this.Id = id;
+        this.Title = title;
+        this.Description = description;
         this.status = status;
     }
+
     public int getId() {
-        return id;
+        return Id;
     }
+
     public String getTitle() {
-        return title;
+        return Title;
     }
+
     public String getDescription() {
-        return description;
+        return Description;
     }
+
     public Status getStatus() {
-        return id;
+        return status;
     }
-
-
 
     public void setTitle(String title) {
-        this.title = title;
-    }
-    public void setDescription(String description) {
-        this.description = description;
-    }
-    public void setStatus(Status status) {
-        this.status = status
+        this.Title = title;
     }
 
+    public void setDescription(String description) {
+        this.Description = description;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
 
     public Task addTask(String title, String description) {
         Task task = new Task(nextId++, title, description, Status.NEW);
@@ -46,35 +50,30 @@ public class Task {
         return task;
     }
 
-
     public List<Task> getAllTasks() {
         return tasks;
     }
 
-
     public Task getTaskById(int id) {
         return tasks.stream()
-            .filter(t -> t.getId() == id)
-            .findFirst()
-            .orElse(null);
+                .filter(t -> t.getId() == id)
+                .findFirst()
+                .orElse(null);
     }
 
-
-    public boolean updateTask(int id, String title, String description, TaskStatus status) {
+    public boolean updateTask(int id, String title, String description, Status status) {
         Task task = getTaskById(id);
-        if (task == null) return false;
+        if (task == null)
+            return false;
 
-        task.setTitle(title);
+        task.setTitle(Title);
         task.setDescription(description);
         task.setStatus(status);
         return true;
     }
 
-
     public boolean deleteTask(int id) {
         return tasks.removeIf(t -> t.getId() == id);
     }
 
-
 }
-
